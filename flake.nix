@@ -25,7 +25,7 @@
           { pkgs, ... }:
           {
             imports = [ ./nix/hm-module.nix ];
-            _module.args.wayscope.packages = self.packages.${pkgs.system};
+            _module.args.wayscope.packages = self.packages.${pkgs.stdenv.hostPlatform.system};
           };
         default = self.homeManagerModules.wayscope;
       };
